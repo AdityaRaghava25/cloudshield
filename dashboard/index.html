@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudShield | Cloud-Native Security</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">CS</div>
+        <div>
+            <h2>CloudShield</h2>
+            <p>Cloud-Native Security</p>
+        </div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <nav>
+        <a href="#overview" class="nav-link active">
+            Overview
+        </a>
+
+        <a href="#vulnerabilities" class="nav-link">
+            Vulnerabilities
+        </a>
+
+        <a href="#workloads" class="nav-link">
+            Workloads
+        </a>
+
+        <a href="#reports" class="nav-link">
+            Reports
+        </a>
+
+        <a href="#about" class="nav-link">
+            About Project
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>CloudShield v1.0</p>
+        <small>Security Proof of Concept</small>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>Container vulnerability assessment</p>
+        </div>
+
+        <span class="snapshot-badge">
+            Scan Snapshot
+        </span>
+    </header>
+
+    <section id="overview">
+
+        <h2>Security Overview</h2>
+
+        <p id="scan-date">Loading scan information...</p>
+
+        <p id="data-status" role="status">
+            Loading security reports...
+        </p>
+
+        <div class="metrics-grid">
+
+            <article class="metric-card">
+                <p>Original Findings</p>
+                <h3 id="before-total">--</h3>
+                <small>Before remediation</small>
+            </article>
+
+            <article class="metric-card">
+                <p>Remaining Findings</p>
+                <h3 id="after-total">--</h3>
+                <small>After remediation</small>
+            </article>
+
+            <article class="metric-card">
+                <p>Finding Reduction</p>
+                <h3 id="reduction-rate">--</h3>
+                <small>Remediation effectiveness</small>
+            </article>
+
+            <article class="metric-card">
+                <p>Packages Scanned</p>
+                <h3 id="packages-scanned">--</h3>
+                <small>Operating system packages</small>
+            </article>
+
+        </div>
+
+        <div class="charts-grid">
+
+            <article class="panel">
+                <h2>Vulnerability Severity</h2>
+                <p>Before and after remediation</p>
+                <div id="severity-chart"></div>
+            </article>
+
+            <article class="panel">
+                <h2>Remediation Results</h2>
+                <p>Comparison of scan findings</p>
+                <div id="comparison-chart"></div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section id="vulnerabilities" class="panel">
+
+        <h2>Vulnerability Findings</h2>
+
+        <p>
+            Explore findings identified by Trivy.
+        </p>
+
+        <div class="filter-controls">
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search CVE or package..."
+                aria-label="Search vulnerabilities"
+            >
+
+            <select id="severity-filter"
+                    aria-label="Filter by severity">
+                <option value="ALL">All Severities</option>
+                <option value="CRITICAL">Critical</option>
+                <option value="HIGH">High</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="LOW">Low</option>
+            </select>
+
+            <select id="scan-filter"
+                    aria-label="Select scan report">
+                <option value="before">Before Remediation</option>
+                <option value="after">After Remediation</option>
+            </select>
+
+        </div>
+
+        <p id="results-count"></p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vulnerability ID</th>
+                        <th>Package</th>
+                        <th>Severity</th>
+                        <th>Installed Version</th>
+                        <th>Fixed Version</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vulnerability-table"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section id="workloads" class="panel">
+
+        <h2>Workload Inventory</h2>
+
+        <p>Verified deployment snapshot</p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Workload</th>
+                        <th>Image</th>
+                        <th>Platform</th>
+                        <th>Status at Verification</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>cloudshield-test</td>
+                        <td>cloudshield-nginx:patched</td>
+                        <td>Kubernetes / Minikube</td>
+                        <td>Running - 1/1 Ready</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="test-summary">
+            <h3>Application Validation</h3>
+            <p>10/10 basic test cases passed</p>
+            <p>HTTP response: 200 OK</p>
+            <p>Verified on December 4, 2026</p>
+        </div>
+
+    </section>
+
+    <section id="reports" class="panel">
+
+        <h2>Security Reports</h2>
+
+        <p>Original Trivy vulnerability scan reports.</p>
+
+        <div class="report-grid">
+
+            <article class="report-card">
+                <h3>Baseline Scan</h3>
+                <p>Original NGINX container image.</p>
+                <a href="../reports/nginx-before.json"
+                   download>
+                    Download JSON Report
+                </a>
+            </article>
+
+            <article class="report-card">
+                <h3>Patched Scan</h3>
+                <p>Remediated NGINX container image.</p>
+                <a href="../reports/nginx-after.json"
+                   download>
+                    Download JSON Report
+                </a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section id="about" class="panel">
+
+        <h2>About CloudShield</h2>
+
+        <p>
+            CloudShield is a cloud-native security proof
+            of concept demonstrating container vulnerability
+            detection, remediation, Kubernetes deployment,
+            and security reporting.
+        </p>
+
+        <h3>Technology Stack</h3>
+
+        <div class="tech-stack">
+            <span>Docker</span>
+            <span>Kubernetes</span>
+            <span>Minikube</span>
+            <span>Trivy</span>
+            <span>NGINX</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>GitHub Codespaces</span>
+        </div>
+
+        <h3>Project Scope</h3>
+
+        <p>
+            This dashboard visualises saved security scan
+            reports and verified deployment results.
+            It does not provide continuous monitoring,
+            live vulnerability scanning, or runtime
+            threat detection.
+        </p>
+
+        <p>
+            Zero detected vulnerabilities does not
+            guarantee complete application security.
+        </p>
+
+    </section>
+
+    <footer>
+        <p>
+            CloudShield v1.0 |
+            Cloud-Native Security Proof of Concept
+        </p>
+        <p>Powered by Docker, Kubernetes and Trivy</p>
+    </footer>
+
+</main>
+
+</body>
+</html>
