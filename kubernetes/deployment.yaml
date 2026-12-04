@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudshield-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudshield-test
+  template:
+    metadata:
+      labels:
+        app: cloudshield-test
+    spec:
+      containers:
+        - name: nginx
+          image: cloudshield-nginx:patched
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
